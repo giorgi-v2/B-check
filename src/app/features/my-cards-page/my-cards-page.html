@@ -38,10 +38,30 @@
         <p class="my-cards-empty">No accounts available for this card.</p>
       }
     </div>
+    @if (!loading() && !loadError()) {
+      <label for="card-name">Card name</label>
+      <input id="card-name" #cardName [value]="_card.name" />
+
+      <button
+        class="my-cards-add"
+        type="button"
+        [disabled]="renaming()"
+        (click)="renameSelectedCard(cardName.value)"
+      >
+        Save name
+      </button>
+
+      @if (renameError(); as message) {
+        <p class="my-cards-empty" role="alert">{{ message }}</p>
+      }
+    }
     <button class="my-cards-add my-cards-remove" type="button" (click)="removeSelectedCard()">
       <i class="fa-solid fa-trash" aria-hidden="true"></i>
       Delete selected card
     </button>
+    @if (deleteError(); as message) {
+      <p class="my-cards-empty" role="alert">{{ message }}</p>
+    }
   }
   <dialog
     #cardDialog

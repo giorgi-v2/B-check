@@ -24,4 +24,27 @@ export class CardsApiService {
       ),
     );
   }
+  create(card: Card): Observable<Card> {
+  const request: ApiCard = {
+    ...card,
+    id: String(card.id),
+    expirationDate: card.expirationDate.toISOString(),
+  };
+
+  return this.http.post<ApiCard>(this.url, request).pipe(
+    map((savedCard) => ({
+      ...savedCard,
+      id: Number(savedCard.id),
+      expirationDate: new Date(savedCard.expirationDate),
+    })),
+  );
+}
+rename(id: number, name: string): Observable<string> {
+  return this.http.patch<ApiCard>(`${this.url}/${id}`, { name }).pipe(
+    map((savedCard) => savedCard.name),
+  );
+}
+delete(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.url}/${id}`);
+}
 }

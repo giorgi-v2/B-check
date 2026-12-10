@@ -34,15 +34,16 @@ export class App {
   protected readonly cards = this.cardsService.cards;
   protected dataSaverEffect = effect(() => {
     const transactions = this.transactions();
-    const cards = this.cards();
     const data = {
       transactions,
-      cards,
     };
     localStorage.setItem(localStorageKey, JSON.stringify(data));
   });
 
   public constructor() {
+    this.cardsService.initialLoad$.subscribe({
+  error: (error) => console.error('Could not load cards', error),
+});
     const data = localStorage.getItem(localStorageKey);
     if (!data) {
       return;
@@ -53,14 +54,6 @@ export class App {
         element.date = new Date(element.date);
       });
       this.transactionService.restore(parseToData.transactions);
-    }
-    if (parseToData.cards) {
-      this.cardsService.localCards(
-        parseToData.cards.map((card) => ({
-          ...card,
-          expirationDate: new Date(card.expirationDate),
-        })),
-      );
     }
   }
 

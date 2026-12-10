@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Card, CurrencyCode } from '../../../data';
-import { Cards } from '../cards';
+import { Cards, MAX_CARDS } from '../cards';
+import { CardsApiService } from '../cards-api.service';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [FormsModule],
@@ -20,6 +22,14 @@ export class CardAdd {
   protected cardType = signal<Card['type']>('visa');
 
   protected submitCard(): void {
+    if (this.saving()) {
+  return;
+}
+
+if (this.cardsService.cardCount() >= this.maxCards) {
+  alert(`You can add up to ${this.maxCards} cards.`);
+  return;
+}
     if (
       !this.cardName() ||
       !this.cardNumber() ||
@@ -56,13 +66,17 @@ export class CardAdd {
         },
       ],
     };
-    const cardAdded = this.cardsService.addCard(newCard);
+this.saving.set(true);
 
-    if (!cardAdded) {
-      alert('you are able to add maximum 5 cards');
-      return;
-    }
-  }
+this.cardsApi.create(newCard)
+  .pipe(finalize(() => this.saving.set(false)))
+  .subscribe({
+    next: (savedCard) => this.cardsService.addCard(savedCard),
+    error: () => alert('Could not save the card. Please try again.'),
+  });  }
 
   private readonly cardsService = inject(Cards);
+  private readonly cardsApi = inject(CardsApiService);
+private readonly maxCards = inject(MAX_CARDS);
+private readonly saving = signal(false);
 }

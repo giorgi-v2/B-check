@@ -41,25 +41,65 @@ protected readonly loadError = signal<string | null>(null);
     private readonly cardsApi = inject(CardsApiService);
 
 constructor() {
-  this.cardsApi.getAll()
+  this.cardsService.initialLoad$
     .pipe(
       takeUntilDestroyed(),
       finalize(() => this.loading.set(false)),
     )
     .subscribe({
-      next: (cards) => this.cardsService.localCards(cards),
       error: () => this.loadError.set('Could not load cards.'),
     });
 }
+protected readonly renaming = signal(false);
+protected readonly renameError = signal<string | null>(null);
 
-  protected removeSelectedCard() {
-    const card = this.selectedCard();
-    if (!card) {
-      return;
-    }
-    this.cardsService.removeCard(card.id);
-    if (this.id() !== undefined) {
-      void this.router.navigate(['/my-cards'], { replaceUrl: true });
-    }
+protected renameSelectedCard(value: string): void {
+  const card = this.selectedCard();
+  const name = value.trim();
+
+  if (!card || !name || name === card.name || this.renaming()) {
+    return;
   }
+
+  this.renameError.set(null);
+  this.renaming.set(true);
+
+  this.cardsApi.rename(card.id, name)
+    .pipe(finalize(() => this.renaming.set(false)))
+    .subscribe({
+      next: (savedName) => {
+        const currentCard = this.cards().find((item) => item.id === card.id);
+        if (currentCard) {
+          this.cardsService.updateCard({ ...currentCard, name: savedName });
+        }
+      },
+      error: () => this.renameError.set('Could not rename the card.'),
+    });
 }
+
+protected readonly deleting = signal(false);
+protected readonly deleteError = signal<string | null>(null);
+
+protected removeSelectedCard(): void {
+  const card = this.selectedCard();
+
+  if (!card || this.loading() || this.loadError() || this.deleting()) {
+    return;
+  }
+
+  this.deleteError.set(null);
+  this.deleting.set(true);
+
+  this.cardsApi.delete(card.id)
+    .pipe(finalize(() => this.deleting.set(false)))
+    .subscribe({
+      next: () => {
+        this.cardsService.removeCard(card.id);
+
+        if (this.id() === String(card.id)) {
+          void this.router.navigate(['/my-cards'], { replaceUrl: true });
+        }
+      },
+      error: () => this.deleteError.set('Could not delete the card.'),
+    });
+}}

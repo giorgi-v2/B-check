@@ -1,5 +1,7 @@
 import { computed, inject, Injectable, InjectionToken, Service, signal } from '@angular/core';
 import { Card } from '../../data';
+import { shareReplay, tap } from 'rxjs';
+import { CardsApiService } from './cards-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class Cards {
@@ -7,6 +9,12 @@ export class Cards {
   readonly cards = this.cardList.asReadonly();
   readonly cardCount = computed(() => this.cardList().length);
   private readonly maxCards = inject(MAX_CARDS);
+  private readonly cardsApi = inject(CardsApiService);
+
+readonly initialLoad$ = this.cardsApi.getAll().pipe(
+  tap((cards) => this.localCards(cards)),
+  shareReplay({ bufferSize: 1, refCount: false }),
+);
   removeCard(id: number) {
     this.cardList.update((cards) => cards.filter((card) => card.id !== id));
   }
