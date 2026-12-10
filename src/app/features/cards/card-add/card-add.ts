@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Card, CurrencyCode } from '../../../data';
 import { Cards, MAX_CARDS } from '../cards';
@@ -20,6 +20,7 @@ export class CardAdd {
   protected cardCurrency = signal<CurrencyCode>('GEL');
   protected cardProvider = signal<Card['provider']>('BOG');
   protected cardType = signal<Card['type']>('visa');
+  readonly saved = output<void>();
 
   protected submitCard(): void {
     if (this.saving()) {
@@ -71,8 +72,11 @@ this.saving.set(true);
 this.cardsApi.create(newCard)
   .pipe(finalize(() => this.saving.set(false)))
   .subscribe({
-    next: (savedCard) => this.cardsService.addCard(savedCard),
-    error: () => alert('Could not save the card. Please try again.'),
+next: (savedCard) => {
+  if (this.cardsService.addCard(savedCard)) {
+    this.saved.emit();
+  }
+},    error: () => alert('Could not save the card. Please try again.'),
   });  }
 
   private readonly cardsService = inject(Cards);

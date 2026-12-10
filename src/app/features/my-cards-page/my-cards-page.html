@@ -81,7 +81,7 @@
       </button>
     </header>
     @if (showCardForm()) {
-      <app-card-add></app-card-add>
+      <app-card-add (saved)="cardDialog.close()"></app-card-add>
     }
   </dialog>
 </section>
