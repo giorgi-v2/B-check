@@ -6,6 +6,9 @@ import { CardAdd } from '../cards/card-add/card-add';
 import { CardDemo } from '../cards/card-demo/card-demo';
 import { Cards } from '../cards/cards';
 import { Router } from '@angular/router';
+import { CardsApiService } from '../cards/cards-api.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [CardBox, CardAccountBox, CardAdd, CardDemo],
@@ -16,6 +19,8 @@ import { Router } from '@angular/router';
 export class MyCardsPage {
   protected readonly cards = inject(Cards).cards;
   protected showCardForm = signal(false);
+  protected readonly loading = signal(true);
+protected readonly loadError = signal<string | null>(null);
 
   readonly id = input<string>();
   private readonly router = inject(Router);
@@ -33,6 +38,19 @@ export class MyCardsPage {
     void this.router.navigate(['/my-cards', id]);
   }
   private readonly cardsService = inject(Cards);
+    private readonly cardsApi = inject(CardsApiService);
+
+constructor() {
+  this.cardsApi.getAll()
+    .pipe(
+      takeUntilDestroyed(),
+      finalize(() => this.loading.set(false)),
+    )
+    .subscribe({
+      next: (cards) => this.cardsService.localCards(cards),
+      error: () => this.loadError.set('Could not load cards.'),
+    });
+}
 
   protected removeSelectedCard() {
     const card = this.selectedCard();

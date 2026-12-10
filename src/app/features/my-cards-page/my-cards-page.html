@@ -12,10 +12,15 @@
   </button>
 
   @let _card = selectedCard();
-  @if (id() !== undefined && !_card) {
+  @if (loading()) {
+    <p role="status">Loading cards…</p>
+  } @else if (loadError(); as message) {
+    <p class="my-cards-empty" role="alert">{{ message }}</p>
+  } @else if (id() !== undefined && !_card) {
     <p class="my-cards-empty">Your card was not found</p>
+  } @else if (cards().length === 0) {
+    <p class="my-cards-empty">No cards yet.</p>
   }
-
   <div class="my-cards-list">
     @for (card of cards(); track card.id) {
       <app-card-box
