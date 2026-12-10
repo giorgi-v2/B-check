@@ -129,3 +129,12 @@ All displayed financial information is fictional demo data.
 - Added a redirect from `/` to `/dashboard` and a 404 page for unknown URLs. `src/app/app.routes.ts`, `src/app/features/not-found-page`.
 - Added a guard that redirects to My Cards when there are no saved cards, and lazy-loaded the transaction form. `src/app/features/transactions/has-cards.guard.ts`, `src/app/app.routes.ts`.
 - Moved transaction creation and balance updates into the shared `Transactions` service. `src/app/features/transactions/transactions.ts`.
+
+## Lesson 09
+
+- Set up JSON Server with fictional card data in `db.json`. Run `npm run server` to start the API on port 3000 and `npm start` in a separate terminal to start Angular.
+- Registered `HttpClient` and a functional interceptor that logs the HTTP method and URL. `src/app/app.config.ts`, `src/app/logging.interceptor.ts`.
+- Created `CardsApiService` with `GET`, `POST`, `PATCH`, and `DELETE` requests to list, add, rename, and remove cards. `src/app/features/cards/cards-api.service.ts`.
+- Shared the initial card request between the app, My Cards, and the transaction guard with `shareReplay()`. Cards load from the API, while transactions still use `localStorage`. `src/app/features/cards/cards.ts`, `src/app/app.ts`, `src/app/features/transactions/has-cards.guard.ts`.
+- Added loading, empty-list, and error states. Updated the card list after successful requests and closed the add-card dialog after saving. `src/app/features/my-cards-page`, `src/app/features/cards/card-add`.
+- Placed the Save name and Delete selected card buttons side by side and styled the name input with the existing CSS variables. `src/app/features/my-cards-page/my-cards-page.scss`.
