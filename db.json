@@ -1,18 +1,18 @@
 {
   "cards": [
     {
-      "id": "1796942964500",
-      "name": "213",
+      "id": "1797551130283",
+      "name": "George",
       "provider": "BOG",
       "type": "visa",
-      "cardNumber": "12",
+      "cardNumber": "0123 0123 0123 0921",
       "cardHolder": "Alex Dune",
-      "expirationDate": "2026-06-01T00:00:00.000Z",
-      "cvv": "12",
+      "expirationDate": "2029-08-01T00:00:00.000Z",
+      "cvv": "091",
       "accounts": [
         {
           "id": 1,
-          "amount": 0,
+          "amount": 1200,
           "currency": "GEL"
         }
       ]
