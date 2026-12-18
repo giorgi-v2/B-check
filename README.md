@@ -138,3 +138,15 @@ All displayed financial information is fictional demo data.
 - Shared the initial card request between the app, My Cards, and the transaction guard with `shareReplay()`. Cards load from the API, while transactions still use `localStorage`. `src/app/features/cards/cards.ts`, `src/app/app.ts`, `src/app/features/transactions/has-cards.guard.ts`.
 - Added loading, empty-list, and error states. Updated the card list after successful requests and closed the add-card dialog after saving. `src/app/features/my-cards-page`, `src/app/features/cards/card-add`.
 - Placed the Save name and Delete selected card buttons side by side and styled the name input with the existing CSS variables. `src/app/features/my-cards-page/my-cards-page.scss`.
+
+## Lesson 10
+
+- Created separate card creation and editing forms using Reactive Forms with `FormGroup`, `FormControl`, `ReactiveFormsModule`, and `Validators`. `src/app/features/cards/card-add-reactive`.
+- Implemented Signal Forms using `signal()`, `form()`, `FormField`, and built-in validation methods. `src/app/features/cards/card-add-signal`.
+- Added validation for card name, card number, CVV, expiration date, balance, and the maximum card limit. Added reset, loading, saving, and error states to both forms.
+- Added separate routes for creating and editing cards using `ActivatedRoute`, `Router`, and `RouterLink`. `src/app/app.routes.ts`, `src/app/features/my-cards-page`.
+- Extended `CardsApiService` with a `PATCH` request to update card details and account balances. `src/app/features/cards/cards-api.service.ts`.
+- Connected Dashboard, My Cards, and Transactions to shared card balances. Used `Observable`, `map()`, `catchError()`, and `finalize()` to handle transaction requests. `src/app/features/transactions/transactions.ts`, `src/app/features/transactions/transaction-creation-page`.
+- Replaced hardcoded income and spending values with dynamic monthly calculations using `computed()`. Added currency filtering and card selection support. `src/app/features/cards/card-balance`.
+- Created a dynamic donut chart displaying income and spending using CSS `conic-gradient()`, existing CSS variables, and FontAwesome icons. `src/app/features/cards/card-balance`, `src/app/features/dashboard-page`.
+- Updated card balances, masked card numbers, removed the demo cards section, and improved the layout of card creation and editing buttons. `src/app/features/cards/card-box`, `src/app/features/my-cards-page`, `src/app/features/transactions/transactions-table`.

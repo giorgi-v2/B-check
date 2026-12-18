@@ -58,9 +58,9 @@ export class App {
   }
 
   protected createTransaction(transaction: Transaction) {
-    if (this.transactionService.createTransaction(transaction)) {
-      this.handleCurrentRouteChange('transactions');
-    }
+    this.transactionService.createTransaction(transaction).subscribe((saved) => {
+      if (saved) this.handleCurrentRouteChange('transactions');
+    });
   }
 
   protected handleCurrentRouteChange(route: RouteCode) {

@@ -6,6 +6,9 @@
   <div class="card-box-body">
     <span class="card-box-name">{{ _card.name }}</span>
     <p class="card-box-number">{{ cardType() }} {{ _card.cardNumber.slice(-4) }}</p>
+    @for (account of _card.accounts; track account.id) {
+      <p class="card-box-balance">{{ account.amount.toFixed(2) }} {{ account.currency }}</p>
+    }
   </div>
   <svg
     class="card-box-check"

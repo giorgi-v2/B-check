@@ -3,13 +3,21 @@
     <h1 id="my-cards-title" class="my-cards-title">My cards</h1>
     <p class="my-cards-description">Your cards, balances and account details in one place.</p>
   </div>
-  <button
-    class="my-cards-add"
-    type="button"
-    (click)="showCardForm.set(true); cardDialog.showModal()"
-  >
-    + Add a card
-  </button>
+  <div class="my-cards-form-actions">
+    <button
+      class="my-cards-add"
+      type="button"
+      (click)="showCardForm.set(true); cardDialog.showModal()"
+    >
+      + Add a card
+    </button>
+    <button type="button" class="my-cards-add" routerLink="/my-cards/reactive/new">
+      Add card (Reactive Forms)
+    </button>
+    <button type="button" class="my-cards-add" routerLink="/my-cards/signal/new">
+      Add card (Signal Forms)
+    </button>
+  </div>
 
   @let _card = selectedCard();
   @if (loading()) {
@@ -37,6 +45,14 @@
       } @empty {
         <p class="my-cards-empty">No accounts available for this card.</p>
       }
+    </div>
+    <div class="my-cards-edit-actions">
+      <button type="button" class="my-cards-add" [routerLink]="['/my-cards/reactive', _card.id]">
+        Edit card (Reactive Forms)
+      </button>
+      <button type="button" class="my-cards-add" [routerLink]="['/my-cards/signal', _card.id]">
+        Edit card (Signal Forms)
+      </button>
     </div>
     @if (!loading() && !loadError()) {
       <label for="card-name">Card name</label>
@@ -85,5 +101,3 @@
     }
   </dialog>
 </section>
-
-<app-card-demo></app-card-demo>

@@ -1,0 +1,90 @@
+<h1>{{ editId ? 'Edit card' : 'Add card' }}</h1>
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (loadError()) {
+  <p class="field-error">{{ loadError() }}</p>
+} @else {
+<form [formGroup]="cardForm" #formDirective="ngForm" (ngSubmit)="submitCard()">
+  <label for="cardProvider">Bank</label>
+  <select id="cardProvider" name="cardProvider" formControlName="cardProvider">
+    <option value="TBC">TBC</option>
+    <option value="BOG">BOG</option>
+  </select>
+  <label for="cardType">Card type</label>
+  <select id="cardType" name="cardType" formControlName="cardType">
+    <option value="visa">Visa</option>
+    <option value="mastercard">Mastercard</option>
+  </select>
+  <label for="cardName">Enter card name</label>
+  <input type="text" id="cardName" name="cardName" formControlName="cardName" />
+  @if (
+    cardForm.controls.cardName.invalid &&
+    (cardForm.controls.cardName.touched || formDirective.submitted)
+  ) {
+    <small class="field-error">Enter a card name.</small>
+  }
+  <label for="cardnumber">Enter card number</label>
+  <input type="text" id="cardnumber" name="cardnumber" formControlName="cardNumber" />
+  @if (
+    cardForm.controls.cardNumber.invalid &&
+    (cardForm.controls.cardNumber.touched || formDirective.submitted)
+  ) {
+    <small class="field-error">Enter a 16-digit card number.</small>
+  }
+  <label for="cardcvv">Enter card security number</label>
+  <input type="text" id="cardcvv" name="cardcvv" formControlName="cardCvv" />
+  @if (
+    cardForm.controls.cardCvv.invalid &&
+    (cardForm.controls.cardCvv.touched || formDirective.submitted)
+  ) {
+    <small class="field-error">Enter a 3-digit security number.</small>
+  }
+  <label for="cardExpirationDate">Enter card expiration date</label>
+  <input
+    type="month"
+    id="cardExpirationDate"
+    name="cardExpirationDate"
+    formControlName="cardExpirationDate"
+  />
+  @if (
+    cardForm.controls.cardExpirationDate.invalid &&
+    (cardForm.controls.cardExpirationDate.touched || formDirective.submitted)
+  ) {
+    @if (cardForm.controls.cardExpirationDate.hasError('required')) {
+      <small class="field-error">Enter the card expiration date.</small>
+    } @else {
+      <small class="field-error">Enter a valid expiration month that is not in the past.</small>
+    }
+  }
+  <label for="cardBalance">Enter card balance</label>
+  <input
+    type="number"
+    id="cardBalance"
+    name="cardBalance"
+    formControlName="cardBalance"
+    min="0"
+    step="0.01"
+  />
+  @if (
+    cardForm.controls.cardBalance.invalid &&
+    (cardForm.controls.cardBalance.touched || formDirective.submitted)
+  ) {
+    <small class="field-error">Enter a balance of 0 or more.</small>
+  }
+  <label for="cardCurrency">Currency</label>
+  <select id="cardCurrency" name="cardCurrency" formControlName="cardCurrency">
+    <option value="GEL">GEL</option>
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+  </select>
+  @if (saveError()) {
+    <small class="field-error">{{ saveError() }}</small>
+  }
+
+  <button type="submit" [disabled]="saving()">
+    {{ saving() ? 'Saving...' : editId ? 'Save card' : 'Add card' }}
+  </button>
+
+  <button type="button" [disabled]="saving()" (click)="resetForm(formDirective)">Reset</button>
+</form>
+}

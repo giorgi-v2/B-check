@@ -13,9 +13,13 @@ import { Transactions } from '../transactions/transactions';
 })
 export class DashboardPage {
   protected readonly transactions = inject(Transactions).transactions;
+  protected readonly monthLabel = new Date().toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+  });
 
   protected last4Transactions = computed(() => {
-    return this.transactions()
+    return [...this.transactions()]
       .sort((a, b) => b.date.getTime() - a.date.getTime())
       .filter((x, i) => i < 4);
   });

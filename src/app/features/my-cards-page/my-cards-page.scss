@@ -15,7 +15,15 @@
 }
 
 .my-cards-heading {
-  grid-column: 1 / -2;
+  grid-column: 1 / -1;
+}
+
+.my-cards-form-actions,
+.my-cards-edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .my-cards-title {

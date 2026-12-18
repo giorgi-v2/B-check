@@ -5,10 +5,28 @@ import { TransactionLayout } from './features/transactions/transaction-layout/tr
 import { TransactionsPage } from './features/transactions/transactions-page/transactions-page';
 import { hasCardGuard } from './features/transactions/has-cards.guard';
 import { NotFoundPage } from './features/not-found-page/not-found-page';
+import { CardAddReactive } from './features/cards/card-add-reactive/card-add-reactive';
+import { CardAddSignal } from './features/cards/card-add-signal/card-add-signal';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   { path: 'dashboard', component: DashboardPage },
+  {
+    path: 'my-cards/reactive/new',
+    component: CardAddReactive,
+  },
+  {
+    path: 'my-cards/reactive/:id',
+    component: CardAddReactive,
+  },
+  {
+    path: 'my-cards/signal/new',
+    component: CardAddSignal,
+  },
+  {
+    path: 'my-cards/signal/:id',
+    component: CardAddSignal,
+  },
   { path: 'my-cards', component: MyCardsPage },
   { path: 'my-cards/:id', component: MyCardsPage },
 

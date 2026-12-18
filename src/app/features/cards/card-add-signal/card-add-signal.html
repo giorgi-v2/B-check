@@ -1,0 +1,61 @@
+<h1>{{ editId ? 'Edit card' : 'Add card' }}</h1>
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (loadError()) {
+  <p class="field-error">{{ loadError() }}</p>
+} @else {
+  <form novalidate (submit)="submitCard($event)">
+    <label for="cardProvider">Bank</label>
+    <select id="cardProvider" [formField]="cardForm.cardProvider">
+      <option value="TBC">TBC</option>
+      <option value="BOG">BOG</option>
+    </select>
+    <label for="cardType">Card type</label>
+    <select id="cardType" [formField]="cardForm.cardType">
+      <option value="visa">Visa</option>
+      <option value="mastercard">Mastercard</option>
+    </select>
+    <label for="cardName">Enter card name</label>
+    <input type="text" id="cardName" [formField]="cardForm.cardName" />
+    @if (cardForm.cardName().invalid() && cardForm.cardName().touched()) {
+      <small class="field-error">Enter a card name.</small>
+    }
+    <label for="cardnumber">Enter card number</label>
+    <input type="text" id="cardnumber" [formField]="cardForm.cardNumber" />
+    @if (cardForm.cardNumber().invalid() && cardForm.cardNumber().touched()) {
+      <small class="field-error">Enter a 16-digit card number.</small>
+    }
+    <label for="cardcvv">Enter card security number</label>
+    <input type="text" id="cardcvv" [formField]="cardForm.cardCvv" />
+    @if (cardForm.cardCvv().invalid() && cardForm.cardCvv().touched()) {
+      <small class="field-error">Enter a 3-digit security number.</small>
+    }
+    <label for="cardExpirationDate">Enter card expiration date</label>
+    <input type="month" id="cardExpirationDate" [formField]="cardForm.cardExpirationDate" />
+    @if (cardForm.cardExpirationDate().invalid() && cardForm.cardExpirationDate().touched()) {
+      @if (cardForm.cardExpirationDate().getError('required')) {
+        <small class="field-error">Enter the card expiration date.</small>
+      } @else {
+        <small class="field-error">Enter a valid expiration month that is not in the past.</small>
+      }
+    }
+    <label for="cardBalance">Enter card balance</label>
+    <input type="number" id="cardBalance" [formField]="cardForm.cardBalance" step="0.01" />
+    @if (cardForm.cardBalance().invalid() && cardForm.cardBalance().touched()) {
+      <small class="field-error">Enter a balance of 0 or more.</small>
+    }
+    <label for="cardCurrency">Currency</label>
+    <select id="cardCurrency" [formField]="cardForm.cardCurrency">
+      <option value="GEL">GEL</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    @if (saveError()) {
+      <small class="field-error">{{ saveError() }}</small>
+    }
+    <button type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : editId ? 'Save card' : 'Add card' }}
+    </button>
+    <button type="button" [disabled]="saving()" (click)="resetForm()">Reset</button>
+  </form>
+}

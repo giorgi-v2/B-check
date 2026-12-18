@@ -47,4 +47,19 @@ rename(id: number, name: string): Observable<string> {
 delete(id: number): Observable<void> {
   return this.http.delete<void>(`${this.url}/${id}`);
 }
+update(card: Card): Observable<Card> {
+  const request: ApiCard = {
+    ...card,
+    id: String(card.id),
+    expirationDate: card.expirationDate.toISOString(),
+  };
+
+  return this.http.patch<ApiCard>(`${this.url}/${card.id}`, request).pipe(
+    map((savedCard) => ({
+      ...savedCard,
+      id: Number(savedCard.id),
+      expirationDate: new Date(savedCard.expirationDate),
+    })),
+  );
+}
 }

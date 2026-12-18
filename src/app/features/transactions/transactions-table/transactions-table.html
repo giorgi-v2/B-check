@@ -45,7 +45,7 @@
             {{ formatedDate }}
           </td>
           <td class="transaction-cell-card">
-            {{ transaction.cardName }} · {{ transaction.cardNumberLast4Digets }}
+            {{ transaction.cardName }} · {{ transaction.cardNumberLast4Digets.slice(-4) }}
           </td>
           <td
             class="transaction-cell-amount"

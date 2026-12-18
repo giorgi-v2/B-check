@@ -3,15 +3,14 @@ import { Card } from '../../data';
 import { CardBox } from '../cards/card-box/card-box';
 import { CardAccountBox } from '../cards/card-account-box/card-account-box';
 import { CardAdd } from '../cards/card-add/card-add';
-import { CardDemo } from '../cards/card-demo/card-demo';
 import { Cards } from '../cards/cards';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CardsApiService } from '../cards/cards-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 
 @Component({
-  imports: [CardBox, CardAccountBox, CardAdd, CardDemo],
+  imports: [CardBox, CardAccountBox, CardAdd, RouterLink],
   selector: 'app-my-cards-page',
   styleUrl: './my-cards-page.scss',
   templateUrl: './my-cards-page.html',

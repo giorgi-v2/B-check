@@ -1,4 +1,4 @@
-<form class="transaction-form" aria-labelledby="transaction-form-title">
+<form class="transaction-form" aria-labelledby="transaction-form-title" (ngSubmit)="createTransaction()">
   <header class="transaction-form-header">
     <span class="transaction-form-icon" aria-hidden="true">
       <i class="fa-solid fa-arrow-right-arrow-left"></i>
@@ -93,7 +93,7 @@
 
     <div class="form-field">
       <label for="date">Date and time</label>
-      <input type="datetime-local" name="date" id="date" ngModel required />
+      <input type="datetime-local" name="date" id="date" [(ngModel)]="date" required />
     </div>
 
     <div class="form-field">
@@ -186,10 +186,10 @@
   </fieldset>
 
   <footer class="transaction-form-actions">
-    <button class="form-button form-button-secondary" type="reset">Clear form</button>
-    <button class="form-button form-button-primary" type="submit" (click)="createTransaction()">
+    <button class="form-button form-button-secondary" type="reset" [disabled]="saving()">Clear form</button>
+    <button class="form-button form-button-primary" type="submit" [disabled]="saving()">
       <i class="fa-solid fa-plus" aria-hidden="true"></i>
-      Add transaction
+      {{ saving() ? 'Saving...' : 'Add transaction' }}
     </button>
   </footer>
 </form>
